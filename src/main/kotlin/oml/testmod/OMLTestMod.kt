@@ -77,7 +77,7 @@ class OMLTestMod : OMLModInitializer, OMLContentProvider, OMLCommandProvider, OM
         registry.declareBlock("lamp") { lightLevel = 14 }
 
         // Worldgen breadth probe: a tree (this block is the trunk) and a ground plant, materialized
-        // into the 26.3 datapack shapes and merged into the vegetation step. The gate checks the
+        // into the game's datapack shapes and merged into the vegetation step. The gate checks the
         // placed features registered; in game, newly generated chunks grow them.
         registry.declareBlock("ruby_log") {
             generateAsTree { leaves = "oml_testmod:ruby_leaves" }
@@ -274,7 +274,7 @@ class OMLTestMod : OMLModInitializer, OMLContentProvider, OMLCommandProvider, OM
                 "keybind.registered", "creative.tab_registered",
                 "scheduler.client_task",
             )
-            // AC-1 includes joining a world, and the run says whether it was asked to: the harness
+            // The gate includes joining a world, and the run says whether it was asked to: the harness
             // cannot create one, so it only expects the join when it arranged for a save to exist.
             // The payload round trip needs that connection too — singleplayer's client and integrated
             // server are two ends of a real loopback, so the join is what makes the trip observable.
@@ -472,7 +472,7 @@ class OMLTestMod : OMLModInitializer, OMLContentProvider, OMLCommandProvider, OM
      * native `DataComponentMap` — asserting the freeze-point materialization produced components the
      * running game resolves like vanilla items (max damage, attribute modifiers, tool rules).
      *
-     * 26.3 binds an item's component map onto its holder during the server-resources bake, so the probe
+     * The game binds an item's component map onto its holder during the server-resources bake, so the probe
      * retries until the bake has run, with vanilla `diamond_sword` as the control: "both unbound" means
      * "bake not run yet", while "vanilla bound but ours missing" is the defect this probe exists to catch.
      */

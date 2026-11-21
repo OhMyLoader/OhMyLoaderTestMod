@@ -6,7 +6,7 @@ import org.ohmyloader.api.core.hook.*
  * Mixin front-end validation on `Minecraft`: HEAD injection, cancelable short-circuiting,
  * **argument capture**, and the **CTOR_HEAD anchor**.
  *
- * The anchors are the shapes 26.3 actually has: `runTick` takes a `(Z)` render flag, which is what
+ * The anchors are the shapes the game actually has: `runTick` takes a `(Z)` render flag, which is what
  * argument capture needs to have something to capture, and the frame-rate limit is not a `Minecraft`
  * method — that half lives in [FramerateLimitMixin]. Once a rule must read an argument or produce a
  * return value, its handler shape is pinned by the target and has to be declared to match; `TAIL`

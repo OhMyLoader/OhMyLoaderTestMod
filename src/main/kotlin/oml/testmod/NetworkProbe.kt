@@ -4,7 +4,7 @@ import org.ohmyloader.api.core.network.*
 import kotlin.random.Random
 
 /**
- * Custom-payload round trip (M3 / T-3.3). Singleplayer runs the client and the server as two ends of a
+ * Custom-payload round trip. Singleplayer runs the client and the server as two ends of a
  * real loopback connection, so one send covers channel registration, the game's identifier routing,
  * both codecs and both inbound hooks.
  *

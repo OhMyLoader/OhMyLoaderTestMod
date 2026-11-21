@@ -56,7 +56,7 @@ import java.util.*
 
 /**
  * Probes the version-facing surface (`OMLGame`, the level / player / inventory reads and writes, the tick
- * scheduler) and the lifecycle and interaction events, on the game's own 26.3 types.
+ * scheduler) and the lifecycle and interaction events, on the game's own types.
  *
  * Reading proves the mod is handed the objects the game holds; driving game methods proves the hooks fire. An
  * unattended run has no hand, so the probe calls `destroyBlock` / `attack` / `interactOn` / `hurtServer` /
@@ -211,7 +211,7 @@ object WorldProbe {
 
 
     /**
-     * The dimension type and dimension this mod declares. 26.3 builds a level for every `dimension` entry when
+     * The dimension type and dimension this mod declares. The game builds a level for every `dimension` entry when
      * the server starts, so the acceptance point is the running server answering for a dimension vanilla never
      * had — and obeying the flags the declaration wrote.
      */
@@ -2693,7 +2693,7 @@ object WorldProbe {
         val removed = player.removeAttributeModifier(ATTACK_DAMAGE_ATTRIBUTE, MODIFIER_ID)
         val withoutModifier = player.attributeValue(ATTACK_DAMAGE_ATTRIBUTE)
         val restored = player.setAttributeBase(MAX_HEALTH_ATTRIBUTE, baseBefore)
-        // A cow is the other half of the contract: 26.3 gives attackers an attack damage and this kind of
+        // A cow is the other half of the contract: the game gives attackers an attack damage and this kind of
         // entity carries none, so the reads have to answer null and the writes refuse — the game's own getter
         // throws for that case, which is what the surface exists to keep away from a mod.
         val cow = spawned?.takeIf { !it.isRemoved } ?: return false

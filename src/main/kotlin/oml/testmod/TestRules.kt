@@ -10,7 +10,7 @@ import org.ohmyloader.api.core.inject.injection
  * annotations**. It targets the same class as the annotated rules in [FramerateLimitMixin]; the two
  * paths feed the same spec — the same self-check and the same hit-count report.
  *
- * The target is `com.mojang.blaze3d.platform.FramerateLimitTracker`, where 26.3 keeps the frame-rate
+ * The target is `com.mojang.blaze3d.platform.FramerateLimitTracker`, where the game keeps the frame-rate
  * limit. `require(1)` is kept: a rule anchored at the wrong class must fail loudly at startup rather
  * than silently do nothing. Rule classes load **before** the game classes, so referencing a game class
  * here would drag it in early — the loader statically validates this.

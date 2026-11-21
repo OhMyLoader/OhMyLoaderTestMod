@@ -106,7 +106,7 @@ object MergeProbe {
     fun reportAccessWidening() {
         if (!accessLogged.compareAndSet(false, true)) return
         // The rewrite itself is a **client-side** rule — `MinecraftHookTransformer` is installed in
-        // client mode only — while 26.3's single jar makes `Minecraft` exist on the dedicated server as
+        // client mode only — while the single game jar makes `Minecraft` exist on the dedicated server as
         // well. Asking there answers "still private final", which is true and is no evidence about the
         // rewrite, so the probe says which side it does not cover rather than printing a line that
         // reads like a broken acceptance point.
@@ -235,7 +235,7 @@ object MergeProbe {
         // Every candidate accepted, which is the only thing the listing measurement needs.
         val selector = ResourceManager.Selector { true }
         // Discovery by directory — the path that runs through the injected PackResources.listResources
-        // and how 26.3 finds sounds (Sound.SOUND_LISTER = FileToIdConverter("sounds", ".ogg")), particles,
+        // and how the game finds sounds (Sound.SOUND_LISTER = FileToIdConverter("sounds", ".ogg")), particles,
         // atlas sprites and blockstates/items.
         out += "[oml_testmod] resource pack listResources (discovery by directory — this is the path a mod's sounds, atlas sprites and overrides depend on):"
         for ([check, dir] in listOf(

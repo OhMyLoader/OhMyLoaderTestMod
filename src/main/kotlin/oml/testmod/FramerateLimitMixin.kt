@@ -5,7 +5,7 @@ import org.ohmyloader.api.core.hook.*
 /**
  * The frame-rate-limit half of the Mixin front-end validation, split onto its own target class.
  *
- * 26.3 keeps the limit in `com.mojang.blaze3d.platform.FramerateLimitTracker.getFramerateLimit()I`, not
+ * the game keeps the limit in `com.mojang.blaze3d.platform.FramerateLimitTracker.getFramerateLimit()I`, not
  * on `Minecraft` — a `@Mixin` declares its target per class, so the value-modifying rules live here
  * rather than with the rest.
  *
@@ -21,7 +21,7 @@ class FramerateLimitMixin {
     /**
      * `TAIL`: lands before the **last** return of the target method.
      *
-     * 26.3's version is a `tableswitch` over the throttle reason and therefore has several returns, so
+     * the game's version is a `tableswitch` over the throttle reason and therefore has several returns, so
      * `TAIL` (last return) and `RETURN` (every return) are not interchangeable here. `TAIL` is the one
      * that means "the value the caller will use".
      */
@@ -35,7 +35,7 @@ class FramerateLimitMixin {
     }
 
     /**
-     * **Short-circuit with a value** on the live (26.3) location: the handler makes the target method
+     * **Short-circuit with a value** on the live location: the handler makes the target method
      * return 60 directly, and only for the first 5 calls so the clamped value is proven to reach the
      * caller without permanently masking the original read path.
      */
@@ -52,7 +52,7 @@ class FramerateLimitMixin {
     }
 
     /**
-     * `@ModifyConstant` on a live site: 26.3's `getFramerateLimit()` clamps with two `bipush` constants
+     * `@ModifyConstant` on a live site: the game's `getFramerateLimit()` clamps with two `bipush` constants
      * (30 for the minute-scale idle clamp, 60 for the long-idle one). Identity transform — the demo
      * proves the constant-rewrite pipeline runs, it does not change game behavior.
      */
